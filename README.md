@@ -35,6 +35,11 @@ The server listens on port `3333` inside Docker and is published on
 `localhost:3333`. The JavaFX client runs locally so it can use the host's
 graphical display.
 
+Client compilation and dependency resolution run in the Java 24 Maven Docker
+image using the named `ezychat-maven-cache` volume. The client does not use the
+host Maven installation or host `~/.m2`; only the JavaFX runtime uses the host
+JDK and display.
+
 The client uses `EZY_CHAT_SERVER_HOST` and `EZY_CHAT_SERVER_PORT` for the server
 endpoint. The defaults are `localhost` and `3333`:
 
