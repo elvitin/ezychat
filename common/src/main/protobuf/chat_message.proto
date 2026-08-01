@@ -11,4 +11,5 @@ message ChatMessage {
   string fullName = 3;
   string content = 4;
   string createdAt = 5;
+  string toUsername = 6;
 }

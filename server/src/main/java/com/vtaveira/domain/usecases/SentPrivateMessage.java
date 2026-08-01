@@ -25,10 +25,14 @@ public class SentPrivateMessage implements DomainUseCase<PrivateMessageToSent> {
     this.messenger.getAvailableIdentity().ifPresent(username ->
       this.userRepository.findByUsername(data.toUsername()).ifPresent(toUser -> {
         var fromUser = this.userRepository.findByUsername(username).get();
-        this.messageRepository.upsert(new Message(fromUser, toUser, data.content())).ifPresent(message -> {
-          this.messenger.sent(new PrivateMessageConfirmation(true, message.id()));
-          this.messenger.sentTo(new SavedMessage(message.id(), username, toUser.getFullName(), data.content(), message.createdAt()), toUser.getUsername());
-        });
+          this.messageRepository.upsert(new Message(fromUser, toUser, data.content())).ifPresent(message -> {
+            this.messenger.sent(new PrivateMessageConfirmation(true, message.id()));
+            this.messenger.sentTo(
+                new SavedMessage(message.id(), username, toUser.getUsername(), toUser.getFullName(), data.content(), message.createdAt()),
+                username,
+                toUser.getUsername()
+            );
+          });
       })
     );
   }

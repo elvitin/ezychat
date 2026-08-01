@@ -95,6 +95,11 @@ public class RegisterUserTest {
           .filter(user -> email.equals(user.getEmail()))
           .findFirst();
     }
+
+    @Override
+    public List<User> findAll() {
+      return new ArrayList<>(usersByUsername.values());
+    }
   }
 
   private static final class CapturingMessenger implements Messenger {

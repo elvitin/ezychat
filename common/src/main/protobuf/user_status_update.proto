@@ -8,4 +8,5 @@ option java_package = "com.vtaveira.builds.java";
 message UserStatusUpdate {
   string username = 1;
   string status = 2;
+  string fullName = 3;
 }

@@ -10,6 +10,7 @@ import com.vtaveira.domain.usecases.dto.*;
 import com.vtaveira.domain.usecases.interfaces.DomainUseCase;
 
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -47,17 +48,20 @@ public class Authorization implements DomainUseCase<UserToAuth> {
     var pass = user.getPassword();
     if (pass.isEqualTo(password)) {
       this.messenger.markAsAvailable(username);
+      this.announcePresence(user);
       this.restorePendingMessages(username);
-      this.announcePresence(username);
       return;
     }
 
     messenger.sent(new LoginResult(false, LoginStatus.INVALID_PASSWORD));
   }
 
-  private void announcePresence(String username) {
-    var usernames = this.messageRepository.getOpenChatUsernames(username);
-    this.messenger.sentTo(new StatusUpdate(username, UserStatus.ONLINE), usernames.toArray(String[]::new));
+  private void announcePresence(User user) {
+    var usernames = this.userRepository.findAll().stream()
+        .map(User::getUsername)
+        .filter(username -> !username.equals(user.getUsername()))
+        .toArray(String[]::new);
+    this.messenger.sentTo(new StatusUpdate(user.getUsername(), user.getFullName(), UserStatus.ONLINE), usernames);
   }
 
   private void restorePendingMessages(String username) {
@@ -66,14 +70,26 @@ public class Authorization implements DomainUseCase<UserToAuth> {
   }
 
   public Map<UserKey, List<Message>> getPendingMessagesGroupedByConversation(String username) {
-    return this.messageRepository.getAllUndelivered(username).stream().collect(Collectors.groupingBy(
+    var pendingMessages = this.messageRepository.getAllUndelivered(username).stream().collect(Collectors.groupingBy(
         message -> {
           var sender = message.getSender();
           var receiver = message.getReceiver();
           return sender.getUsername().equals(username)
               ? new UserKey(receiver.getUsername(), receiver.getFullName())
               : new UserKey(sender.getUsername(), sender.getFullName());
-        })
-    );
+        }, LinkedHashMap::new, Collectors.toList()));
+
+    return this.userRepository.findAll().stream()
+        .filter(user -> !user.getUsername().equals(username))
+        .collect(Collectors.toMap(
+            user -> new UserKey(user.getUsername(), user.getFullName()),
+            user -> pendingMessages.entrySet().stream()
+                .filter(entry -> entry.getKey().username().equals(user.getUsername()))
+                .findFirst()
+                .map(Map.Entry::getValue)
+                .orElseGet(List::of),
+            (left, right) -> left,
+            LinkedHashMap::new
+        ));
   }
 }

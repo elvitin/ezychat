@@ -11,6 +11,7 @@ public class SavedMessageMapper implements ProtobufMapper<SavedMessage> {
     var builder = ChatMessage.newBuilder()
         .setId(data.id())
         .setUsername(data.fromUsername())
+        .setToUsername(data.toUsername())
         .setFullName(data.fullName())
         .setContent(data.content())
         .setCreatedAt(data.createdAt().toInstant().toString()).build();

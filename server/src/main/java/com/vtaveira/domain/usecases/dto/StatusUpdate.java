@@ -5,5 +5,6 @@ import com.vtaveira.domain.model.UserStatus;
 
 public record StatusUpdate(
     String username,
+    String fullName,
     UserStatus status
 ) implements MessengerData {}

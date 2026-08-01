@@ -10,6 +10,7 @@ import com.vtaveira.infra.persistence.mapper.UserMapper;
 import lombok.extern.slf4j.Slf4j;
 
 import java.sql.SQLException;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
@@ -57,5 +58,16 @@ public class RelationalUserRepository implements UserRepository {
       return Optional.empty();
     }
   }
-}
 
+  @Override
+  public List<User> findAll() {
+    try {
+      return this.userDao.queryForAll().stream()
+          .map(UserMapper::toDomain)
+          .toList();
+    } catch (SQLException e) {
+      log.error("error finding users", e);
+      return List.of();
+    }
+  }
+}

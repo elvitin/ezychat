@@ -51,7 +51,7 @@ public class GroupedMessagesMapper implements ProtobufMapper<GroupedMessages> {
           .setId(message.getId())
           .setContent(message.getContent())
           .setCreatedAt(message.getCreatedAt().toInstant().toString())
-          .setFromMe(message.getSender().getUsername().equals(userKey.username()));
+          .setFromMe(!message.getSender().getUsername().equals(userKey.username()));
 
       builder.addMessages(messageBuilder.build());
     });

@@ -12,6 +12,7 @@ public class StatusUpdateMapper implements ProtobufMapper<StatusUpdate> {
   public WrapperMessage toProto(StatusUpdate status) {
     var statusPayload = UserStatusUpdate.newBuilder()
         .setUsername(status.username())
+        .setFullName(status.fullName())
         .setStatus(status.status().name())
         .build();
 
@@ -25,6 +26,7 @@ public class StatusUpdateMapper implements ProtobufMapper<StatusUpdate> {
     var statusUpdate = message.getUserStatusUpdate();
     return new StatusUpdate(
         statusUpdate.getUsername(),
+        statusUpdate.getFullName(),
         UserStatus.valueOf(statusUpdate.getStatus())
     );
   }
