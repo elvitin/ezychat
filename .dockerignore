@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.vscode
+.mvn
+**/target
+*.db
+*.iml
+Makefile
+README.md
+mvnw
+mvnw.cmd
+qodana.yaml
