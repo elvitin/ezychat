@@ -4,9 +4,9 @@ package com.vtaveira.client.network;
 import com.vtaveira.builds.java.WrapperMessage;
 import lombok.extern.slf4j.Slf4j;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.Socket;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -17,22 +17,22 @@ public class NetworkClient {
   private final AtomicBoolean connected = new AtomicBoolean(false);
   private final BlockingQueue<WrapperMessage> messageQueue = new LinkedBlockingQueue<>();
   private Socket clientSocket;
-  private InputStream inputStream;
-  private OutputStream outputStream;
+  private DataInputStream inputStream;
+  private DataOutputStream outputStream;
   private Thread readerThread;
   private Thread writerThread;
 
   public boolean connect(String host, int port) {
     try {
       this.clientSocket = new Socket(host, port);
-      this.inputStream = this.clientSocket.getInputStream();
-      this.outputStream = this.clientSocket.getOutputStream();
+      this.inputStream = new DataInputStream(this.clientSocket.getInputStream());
+      this.outputStream = new DataOutputStream(this.clientSocket.getOutputStream());
       this.connected.set(true);
       this.startMessageHandling();
       log.info("connected to {}:{}", host, port);
       return true;
     } catch (IOException e) {
-      log.error("failed to connect to [{}:{}]: {}", host, port, e.getCause().getMessage());
+      log.error("failed to connect to [{}:{}]: {}", host, port, e.getMessage());
       return false;
     }
   }
@@ -48,7 +48,7 @@ public class NetworkClient {
         .start(() -> {
           while (this.connected.get() && !Thread.currentThread().isInterrupted()) {
             try {
-              var len = this.inputStream.read();
+              var len = this.inputStream.readInt();
               var bytes = this.inputStream.readNBytes(len);
 
               var message = WrapperMessage.parseFrom(bytes);
@@ -75,8 +75,9 @@ public class NetworkClient {
               var len = payload.getSerializedSize();
               var bytes = payload.toByteArray();
               log.debug("sending message: {}, size: {}", payload, len);
-              this.outputStream.write(len);
+              this.outputStream.writeInt(len);
               this.outputStream.write(bytes);
+              this.outputStream.flush();
             } catch (InterruptedException e) {
               Thread.currentThread().interrupt();
               log.warn("writer thread interrupted, stopping...", e);

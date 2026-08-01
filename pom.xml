@@ -37,6 +37,7 @@
         <configuration>
           <source>24</source>
           <target>24</target>
+          <proc>full</proc>
         </configuration>
       </plugin>
     </plugins>

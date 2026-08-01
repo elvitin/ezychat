@@ -24,9 +24,10 @@ public class ProtobufHandler {
   public void handleIncomingMessage(WrapperMessage message) {
     switch (message.getPayloadCase()) {
       case LOGINRESPONSE -> this.handleLoginResponse(message);
-      case PRIVATEMESSAGE -> this.handlePrivateMessage(message);
+      case CHATMESSAGE -> this.handleChatMessage(message);
+      case REGISTERRESPONSE -> this.handleRegisterResponse(message);
       case USERSTATUSUPDATE -> this.handleUserStatusUpdate(message);
-      case ACK -> this.handleAck(message);
+      case PRIVATEMESSAGERESPONSE -> log.debug("private message sent: {}", message.getPrivateMessageResponse());
       default -> log.warn("unrecognized message type: {}", message.getPayloadCase());
     }
   }
@@ -36,9 +37,12 @@ public class ProtobufHandler {
     eventBus.publish(new MessageEvent.LoginResponse(loginResponse));
   }
 
-  private void handlePrivateMessage(WrapperMessage message) {
-    var privateMessage = message.getPrivateMessage();
-    eventBus.publish(new MessageEvent.PrivateMessage(privateMessage));
+  private void handleChatMessage(WrapperMessage message) {
+    eventBus.publish(new MessageEvent.PrivateMessage(message.getChatMessage()));
+  }
+
+  private void handleRegisterResponse(WrapperMessage message) {
+    eventBus.publish(new MessageEvent.RegisterResponse(message.getRegisterResponse()));
   }
 
   private void handleUserStatusUpdate(WrapperMessage message) {
@@ -49,8 +53,4 @@ public class ProtobufHandler {
     ));
   }
 
-  private void handleAck(WrapperMessage message) {
-    var ack = message.getAck();
-    eventBus.publish(new MessageEvent.Ack(ack));
-  }
 }
