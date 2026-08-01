@@ -14,7 +14,7 @@ services:
       - ezychat-data:/data
 
   client-build:
-    image: maven:3.9-eclipse-temurin-24
+    image: ghcr.io/carlossg/maven:3.9-eclipse-temurin-24
     network_mode: bridge
     working_dir: /build
     entrypoint: ["/bin/sh", "-c"]

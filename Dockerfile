@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin-24 AS build
+FROM ghcr.io/carlossg/maven:3.9-eclipse-temurin-24 AS build
 
 WORKDIR /build
 
@@ -17,7 +17,7 @@ RUN mvn -q -pl server -am package dependency:copy-dependencies \
     -DincludeScope=runtime \
     -DoutputDirectory=/build/server/target/dependency
 
-FROM eclipse-temurin:24-jre
+FROM ghcr.io/carlossg/maven:3.9-eclipse-temurin-24
 
 WORKDIR /data
 VOLUME ["/data"]
