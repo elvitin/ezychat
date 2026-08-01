@@ -1,16 +1,30 @@
+.ONESHELL:
+.SHELLFLAGS := -eu -c
+
 .PHONY: start client
 
-IMAGE ?= ezychat-server
-CONTAINER ?= ezychat-server
-MAVEN_IMAGE ?= maven:3.9-eclipse-temurin-24
-MAVEN_CACHE_VOLUME ?= ezychat-maven-cache
+COMPOSE ?= docker compose
 JAVA ?= java
+SERVER_CONTAINER ?= ezychat-server
+HOST_UID := $(shell id -u)
+HOST_GID := $(shell id -g)
+DOCKER_BUILDKIT ?= 0
+COMPOSE_DOCKER_CLI_BUILD ?= 0
 
-export IMAGE CONTAINER
-export MAVEN_IMAGE MAVEN_CACHE_VOLUME JAVA
-
-client:
-	@scripts/client.sh
+export HOST_UID HOST_GID DOCKER_BUILDKIT COMPOSE_DOCKER_CLI_BUILD
 
 start:
-	@scripts/start.sh
+	docker rm --force $(SERVER_CONTAINER) >/dev/null 2>&1 || true
+	$(COMPOSE) run --rm --build --service-ports server
+
+client:
+	$(COMPOSE) run --rm client-build
+	module_path="app/target/classes"
+	for jar in app/target/dependency/*-linux.jar app/target/dependency/common-*.jar app/target/dependency/protobuf-java-*.jar app/target/dependency/slf4j-api-*.jar; do
+		module_path="$$module_path:$$jar"
+	done
+	$(JAVA) \
+		--module-path "$$module_path" \
+		--add-modules com.vtaveira.ui \
+		--class-path "app/target/dependency/*" \
+		--module com.vtaveira.ui/com.vtaveira.EzyChatApp

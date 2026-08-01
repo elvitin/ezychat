@@ -1,0 +1,38 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ezychat-server
+    container_name: ezychat-server
+    network_mode: bridge
+    ports:
+      - "3333:3333"
+    environment:
+      EZY_CHAT_FILE_STORAGE_DIR: /data/files
+    volumes:
+      - ezychat-data:/data
+
+  client-build:
+    image: maven:3.9-eclipse-temurin-24
+    network_mode: bridge
+    working_dir: /build
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mvn -q -Dmaven.repo.local=/cache/repository -pl app -am install -DskipTests
+        && mvn -q -Dmaven.repo.local=/cache/repository -f app/pom.xml dependency:copy-dependencies
+        -DincludeScope=runtime -DoutputDirectory=/build/app/target/dependency
+        && chown -R ${HOST_UID:-1000}:${HOST_GID:-1000} /build/app/target /build/common/target /cache
+    environment:
+      HOME: /tmp
+      MAVEN_CONFIG: /cache
+    volumes:
+      - .:/build
+      - ezychat-maven-cache:/cache
+
+volumes:
+  ezychat-data:
+    name: ezychat-data
+  ezychat-maven-cache:
+    name: ezychat-maven-cache
