@@ -90,7 +90,7 @@
   -fx-border-color: transparent;
 }
 
-/* Estilos para o botão de envio */
+/* Send button styles */
 .send-button {
   -fx-background-insets: 0;
   -fx-background-radius: 100%;

@@ -22,9 +22,9 @@
     <VBox fx:id="chatHistory"
           styleClass="profile-container">
       <OpenedChat username="Victor Rodrigues"
-                  spoilerContent="Victor é um excelente programador"/>
+                  spoilerContent="Victor is an excellent programmer"/>
       <OpenedChat username="Emily Taveira"
-                  spoilerContent="Emilly é foda no que faz"/>
+                  spoilerContent="Emilly is great at what she does"/>
     </VBox>
   </ScrollPane>
   <VBox fx:id="chatContainer"
@@ -59,7 +59,7 @@
               fontSmoothingType="LCD"
               strokeType="OUTSIDE"
               strokeWidth="0.0"
-              text="Clique para mostrar dados do contato"
+              text="Click to show contact details"
               textAlignment="CENTER"
         >
           <font>
@@ -74,13 +74,13 @@
       <VBox fx:id="messagesContainer">
 
         <ChatMessage isFromMe="false"
-                     content="Vem almoçar filhão"/>
+                     content="Come have lunch, son"/>
         <ChatMessage isFromMe="true"
-                     content="Já vou mãe"/>
+                     content="I'm coming, Mom"/>
         <ChatMessage isFromMe="false"
-                     content="Não demora hein"/>
+                     content="Don't take too long"/>
         <ChatMessage isFromMe="true"
-                     content="rsrrs"/>
+                     content="Haha"/>
 
       </VBox>
     </ScrollPane>
@@ -93,7 +93,7 @@
       </VBox.margin>
       <TextField fx:id="messageInput"
                  focusTraversable="false"
-                 promptText="Digite uma mensagem"
+                 promptText="Type a message"
                  styleClass="text-field"
                  HBox.hgrow="ALWAYS"
       >

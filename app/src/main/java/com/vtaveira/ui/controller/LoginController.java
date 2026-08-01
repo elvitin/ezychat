@@ -63,7 +63,7 @@ public class LoginController implements Initializable, CleanableController {
     var password = passwordField.getText();
 
     if (username.isEmpty() || password.isEmpty()) {
-      AlertUtil.showError("Erro", "Por favor, preencha todos os campos.");
+      AlertUtil.showError("Error", "Please fill in all fields.");
       return;
     }
 
@@ -73,7 +73,7 @@ public class LoginController implements Initializable, CleanableController {
             Platform.runLater(() -> {
               this.processing.set(false);
               if (throwable != null) {
-                AlertUtil.showError("Erro de Conexão", "Não foi possível conectar ao servidor.");
+                AlertUtil.showError("Connection Error", "Could not connect to the server.");
               }
             })
         );
@@ -85,7 +85,7 @@ public class LoginController implements Initializable, CleanableController {
       var stage = (Stage) registerButton.getScene().getWindow();
       FXMLLoaderUtil.changeScene(stage, "register.fxml");
     } catch (Exception _) {
-      AlertUtil.showError("Erro", "Não foi possível abrir a tela de registro.");
+      AlertUtil.showError("Error", "Could not open the registration screen.");
     }
   }
 
@@ -96,7 +96,7 @@ public class LoginController implements Initializable, CleanableController {
       if (response.getSuccess()) {
         openMainChat();
       } else {
-        AlertUtil.showError("Erro de Login", response.getErrorMessage());
+        AlertUtil.showError("Login Error", response.getErrorMessage());
       }
     });
   }
@@ -108,7 +108,7 @@ public class LoginController implements Initializable, CleanableController {
       stage.setMaximized(true);
     } catch (Exception e) {
       log.error(e.getMessage(), e);
-      AlertUtil.showError("Erro", "Não foi possível abrir o chat principal.");
+      AlertUtil.showError("Error", "Could not open the main chat.");
     }
   }
 }

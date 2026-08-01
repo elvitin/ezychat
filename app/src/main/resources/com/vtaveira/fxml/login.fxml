@@ -25,16 +25,16 @@
         spacing="10."
         VBox.vgrow="ALWAYS">
     <VBox spacing="5.">
-      <Label text="* Usuário:"/>
+      <Label text="* Username:"/>
       <TextField fx:id="usernameField"
                  accessibleText="Username input"
-                 promptText="Digite seu usuário"/>
+                 promptText="Enter your username"/>
     </VBox>
 
     <VBox spacing="5.">
-      <Label text="* Senha:"/>
+      <Label text="* Password:"/>
       <PasswordField fx:id="passwordField"
-                     promptText="Digite sua senha"/>
+                     promptText="Enter your password"/>
     </VBox>
   </VBox>
 
@@ -48,14 +48,14 @@
             maxWidth="Infinity"
             onAction="#handleLogin"
             styleClass="primary-button"
-            text="Entrar"/>
+            text="Log In"/>
     <Button fx:id="registerButton"
             alignment="CENTER"
             contentDisplay="CENTER"
             maxWidth="Infinity"
             onAction="#handleRegister"
             styleClass="secondary-button"
-            text="Registrar"/>
+            text="Register"/>
   </VBox>
 
 </VBox>

@@ -41,7 +41,7 @@ public class RegisterController implements Initializable, CleanableController {
   private Button registerButton;
   @FXML
   private Button backButton;
-  private final Consumer<MessageEvent.Ack> registerResponseHandler = this::handleRegisterResponse;
+  private final Consumer<MessageEvent.RegisterResponse> registerResponseHandler = this::handleRegisterResponse;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -50,7 +50,7 @@ public class RegisterController implements Initializable, CleanableController {
   }
 
   private void setupEventListeners() {
-    eventBus.subscribe(MessageEvent.Ack.class, this.registerResponseHandler);
+    eventBus.subscribe(MessageEvent.RegisterResponse.class, this.registerResponseHandler);
   }
 
   private void setupValidation() {
@@ -71,19 +71,19 @@ public class RegisterController implements Initializable, CleanableController {
     var password = passwordField.getText();
     var confirmPassword = confirmPasswordField.getText();
 
-    // Validações
+    // Validation
     if (!ValidationUtil.isValidEmail(email)) {
-      AlertUtil.showError("Erro", "Email inválido.");
+      AlertUtil.showError("Error", "Invalid email.");
       return;
     }
 
     if (!password.equals(confirmPassword)) {
-      AlertUtil.showWarning("Erro", "As senhas não coincidem.");
+      AlertUtil.showWarning("Error", "Passwords do not match.");
       return;
     }
 
     if (password.length() < 6) {
-      AlertUtil.showError("Erro", "A senha deve ter pelo menos 6 caracteres.");
+      AlertUtil.showError("Error", "Password must be at least 6 characters long.");
       return;
     }
 
@@ -95,8 +95,8 @@ public class RegisterController implements Initializable, CleanableController {
           Platform.runLater(() -> {
             this.processing.set(false);
             if (throwable != null) {
-              AlertUtil.showError("Erro de Conexão",
-                  "Não foi possível conectar ao servidor.");
+              AlertUtil.showError("Connection Error",
+                  "Could not connect to the server.");
             }
           });
         });
@@ -108,18 +108,18 @@ public class RegisterController implements Initializable, CleanableController {
       var stage = (Stage) backButton.getScene().getWindow();
       FXMLLoaderUtil.changeScene(stage, "login.fxml");
     } catch (Exception _) {
-      AlertUtil.showError("Erro", "Não foi possível voltar para a tela de login.");
+      AlertUtil.showError("Error", "Could not return to the login screen.");
     }
   }
 
-  private void handleRegisterResponse(MessageEvent.Ack event) {
+  private void handleRegisterResponse(MessageEvent.RegisterResponse event) {
     Platform.runLater(() -> {
-      var ack = event.ack();
-      if (ack.getSucess()) {
-        AlertUtil.showInfo("Sucesso", "Usuário registrado com sucesso!");
+      var response = event.response();
+      if (response.getSuccess()) {
+        AlertUtil.showInfo("Success", "User registered successfully!");
         handleBack();
       } else {
-        AlertUtil.showError("Erro", ack.getMessage());
+        AlertUtil.showError("Error", response.getMessage());
       }
     });
   }
@@ -129,6 +129,6 @@ public class RegisterController implements Initializable, CleanableController {
    */
   @Override
   public void cleanup() {
-    this.eventBus.unsubscribe(MessageEvent.Ack.class, this.registerResponseHandler);
+    this.eventBus.unsubscribe(MessageEvent.RegisterResponse.class, this.registerResponseHandler);
   }
 }

@@ -21,7 +21,7 @@
   <Label alignment="CENTER"
          contentDisplay="CENTER"
          styleClass="main-title"
-         text="Registro de Usuário"
+         text="User Registration"
          textAlignment="CENTER"
          VBox.vgrow="ALWAYS">
     <font>
@@ -34,33 +34,33 @@
         spacing="10."
         VBox.vgrow="ALWAYS">
     <VBox spacing="5.">
-      <Label text="* Usuário:"/>
+      <Label text="* Username:"/>
       <TextField fx:id="usernameField"
-                 promptText="Digite um nome de usuário"
+                 promptText="Enter a username"
                  text="elvitin"/>
     </VBox>
     <VBox spacing="5.">
-      <Label text="* Nome Completo:"/>
+      <Label text="* Full Name:"/>
       <TextField fx:id="fullNameField"
-                 promptText="Digite seu nome completo"
+                 promptText="Enter your full name"
                  text="Victor Taveira Rodrigues"/>
     </VBox>
     <VBox spacing="5.">
       <Label text="* Email:"/>
       <TextField fx:id="emailField"
-                 promptText="Digite seu email"
+                 promptText="Enter your email"
                  text="victor@mail.com"/>
     </VBox>
     <VBox spacing="5.">
-      <Label text="* Senha:"/>
+      <Label text="* Password:"/>
       <PasswordField fx:id="passwordField"
-                     promptText="Digite sua senha"
+                     promptText="Enter your password"
                      text="123123"/>
     </VBox>
     <VBox spacing="5.">
-      <Label text="* Confirmar Senha:"/>
+      <Label text="* Confirm Password:"/>
       <PasswordField fx:id="confirmPasswordField"
-                     promptText="Confirme sua senha"
+                     promptText="Confirm your password"
                      text="123123"/>
     </VBox>
   </VBox>
@@ -76,7 +76,7 @@
             maxWidth="Infinity"
             onAction="#handleRegister"
             styleClass="register-button"
-            text="Registrar"/>
+            text="Register"/>
 
     <Button fx:id="backButton"
             alignment="CENTER"
@@ -84,7 +84,7 @@
             maxWidth="Infinity"
             onAction="#handleBack"
             styleClass="back-button"
-            text="Voltar"/>
+            text="Back"/>
 
   </VBox>
 </VBox>
