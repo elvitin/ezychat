@@ -1,7 +1,16 @@
 FROM maven:3.9-eclipse-temurin-24 AS build
 
 WORKDIR /build
-COPY . .
+
+COPY pom.xml ./
+COPY app/pom.xml app/pom.xml
+COPY common/pom.xml common/pom.xml
+COPY server/pom.xml server/pom.xml
+
+RUN mvn -q -pl server -am dependency:go-offline
+
+COPY common common
+COPY server server
 
 RUN mvn -q -pl server -am package dependency:copy-dependencies \
     -DskipTests \
