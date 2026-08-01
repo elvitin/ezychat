@@ -14,6 +14,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 @Slf4j
 public class NetworkClient {
+  private static final NetworkClient INSTANCE = new NetworkClient();
+
+  public static NetworkClient getInstance() {
+    return INSTANCE;
+  }
+
   private final AtomicBoolean connected = new AtomicBoolean(false);
   private final BlockingQueue<WrapperMessage> messageQueue = new LinkedBlockingQueue<>();
   private Socket clientSocket;

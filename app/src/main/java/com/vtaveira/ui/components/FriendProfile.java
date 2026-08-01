@@ -83,5 +83,6 @@ public class FriendProfile extends HBox implements Initializable {
   public void initialize(URL location, ResourceBundle resources) {
     this.username.textProperty().bind(this.usernameProperty);
     this.statusContent.textProperty().bind(this.statusContentProperty);
+    this.roundedImage.imageProperty().bind(this.profilePictureProperty);
   }
 }

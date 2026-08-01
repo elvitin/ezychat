@@ -49,6 +49,7 @@ public class ProtobufHandler {
     var statusUpdate = message.getUserStatusUpdate();
     eventBus.publish(new UserStatusEvent(
         statusUpdate.getUsername(),
+        statusUpdate.getFullName(),
         statusUpdate.getStatus()
     ));
   }

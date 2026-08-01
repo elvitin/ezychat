@@ -12,6 +12,11 @@
   -fx-alignment: center-left;
 }
 
+.friend_profile__profile_fallback {
+  -fx-fill: DODGERBLUE;
+  -fx-stroke-width: 0;
+}
+
 .friend_profile__profile_username {
   -fx-fill: #0a0a0a;
   -fx-font-smoothing-type: lcd;

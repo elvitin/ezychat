@@ -1,5 +1,6 @@
 module com.vtaveira.ui {
   requires com.vtaveira.common;
+  requires com.google.protobuf;
   requires javafx.controls;
   requires javafx.fxml;
   requires javafx.web;

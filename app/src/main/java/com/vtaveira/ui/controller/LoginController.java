@@ -5,6 +5,7 @@ import com.vtaveira.domain.event.EventBus;
 import com.vtaveira.domain.event.MessageEvent;
 import com.vtaveira.ui.util.AlertUtil;
 import com.vtaveira.ui.util.FXMLLoaderUtil;
+import com.vtaveira.builds.java.LoginResponse;
 import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
@@ -27,6 +28,7 @@ public class LoginController implements Initializable, CleanableController {
   private final AuthService authService = new AuthService();
   private final EventBus eventBus = EventBus.getInstance();
   private final BooleanProperty processing = new SimpleBooleanProperty(false);
+  private String loginUsername;
   @FXML
   private TextField usernameField;
   @FXML
@@ -61,6 +63,7 @@ public class LoginController implements Initializable, CleanableController {
   private void handleLogin() {
     var username = usernameField.getText().trim();
     var password = passwordField.getText();
+    this.loginUsername = username;
 
     if (username.isEmpty() || password.isEmpty()) {
       AlertUtil.showError("Error", "Please fill in all fields.");
@@ -94,17 +97,18 @@ public class LoginController implements Initializable, CleanableController {
     Platform.runLater(() -> {
       var response = event.response();
       if (response.getSuccess()) {
-        openMainChat();
+        openMainChat(response);
       } else {
         AlertUtil.showError("Login Error", response.getErrorMessage());
       }
     });
   }
 
-  private void openMainChat() {
+  private void openMainChat(LoginResponse response) {
     try {
       var stage = (Stage) loginButton.getScene().getWindow();
-      FXMLLoaderUtil.changeScene(stage, "main-chat.fxml");
+      FXMLLoaderUtil.changeScene(stage, "main-chat.fxml", controller ->
+          ((MainChatController) controller).initializeSession(this.loginUsername, response));
       stage.setMaximized(true);
     } catch (Exception e) {
       log.error(e.getMessage(), e);

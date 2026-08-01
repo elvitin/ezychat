@@ -7,10 +7,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
-<?import com.vtaveira.ui.components.OpenedChat?>
-<?import com.vtaveira.ui.components.ChatMessage?>
-
-
+<?import com.vtaveira.ui.components.RoundedImage?>
 <HBox xmlns:fx="http://javafx.com/fxml"
       xmlns="http://javafx.com/javafx"
       stylesheets="@../css/main-chat.css"
@@ -21,10 +18,6 @@
   <ScrollPane>
     <VBox fx:id="chatHistory"
           styleClass="profile-container">
-      <OpenedChat username="Victor Rodrigues"
-                  spoilerContent="Victor is an excellent programmer"/>
-      <OpenedChat username="Emily Taveira"
-                  spoilerContent="Emilly is great at what she does"/>
     </VBox>
   </ScrollPane>
   <VBox fx:id="chatContainer"
@@ -35,18 +28,20 @@
           prefHeight="-Infinity"
           minWidth="0"
     >
-      <Circle fill="DODGERBLUE"
-              radius="20.0"
-              stroke="BLACK"
-              strokeType="INSIDE"
-              strokeWidth="0.0"
-      />
+      <StackPane>
+        <Circle fill="DODGERBLUE"
+                radius="20.0"
+                strokeWidth="0.0"/>
+        <RoundedImage fx:id="selectedProfileImage"
+                      size="40"/>
+      </StackPane>
       <VBox alignment="CENTER_LEFT">
         <Text fill="#0a0a0a"
+              fx:id="selectedUsername"
               fontSmoothingType="LCD"
               strokeType="OUTSIDE"
               strokeWidth="0.0"
-              text="Victor Rodrigues"
+              text=""
               textAlignment="CENTER"
         >
           <font>
@@ -56,10 +51,11 @@
           </font>
         </Text>
         <Text fill="#00000099"
+              fx:id="selectedDetails"
               fontSmoothingType="LCD"
               strokeType="OUTSIDE"
               strokeWidth="0.0"
-              text="Click to show contact details"
+              text=""
               textAlignment="CENTER"
         >
           <font>
@@ -72,16 +68,6 @@
     </HBox>
     <ScrollPane VBox.vgrow="ALWAYS">
       <VBox fx:id="messagesContainer">
-
-        <ChatMessage isFromMe="false"
-                     content="Come have lunch, son"/>
-        <ChatMessage isFromMe="true"
-                     content="I'm coming, Mom"/>
-        <ChatMessage isFromMe="false"
-                     content="Don't take too long"/>
-        <ChatMessage isFromMe="true"
-                     content="Haha"/>
-
       </VBox>
     </ScrollPane>
     <HBox styleClass="input-field-container"

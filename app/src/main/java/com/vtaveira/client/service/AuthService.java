@@ -15,7 +15,7 @@ public class AuthService {
   private final NetworkClient networkClient;
 
   public AuthService() {
-    this.networkClient = new NetworkClient();
+    this.networkClient = NetworkClient.getInstance();
   }
 
   public CompletableFuture<Boolean> login(String username, String password) {
