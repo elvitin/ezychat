@@ -21,11 +21,12 @@ The project is organized into two main modules:
 
 - Java Development Kit (JDK) 24
 - Docker
+- Docker Compose v2 (`docker compose`)
 - GNU Make
 
 ## Starting the Application
 
-Start the Dockerized server stack with:
+Start the Dockerized server with:
 
 ```bash
 make start
@@ -34,10 +35,13 @@ make start
 The server listens on port `3333` inside Docker and is published on
 `localhost:3333`. It does not start a JavaFX client.
 
-Client compilation and dependency resolution run in the Java 24 Maven Docker
-image using the named `ezychat-maven-cache` volume. The client does not use the
-host Maven installation or host `~/.m2`; only the JavaFX runtime uses the host
-JDK and display.
+The server is defined in `compose.yaml`, uses the existing `Dockerfile`, and
+stores its database and profile pictures in the named `ezychat-data` volume.
+
+Client compilation and dependency resolution run in the `client-build` Compose
+service using the Java 24 Maven image and the named `ezychat-maven-cache`
+volume. The client does not use the host Maven installation or host `~/.m2`;
+only the JavaFX runtime uses the host JDK and display.
 
 The client uses `EZY_CHAT_SERVER_HOST` and `EZY_CHAT_SERVER_PORT` for the server
 endpoint. The defaults are `localhost` and `3333`:
@@ -58,11 +62,11 @@ server. Use a different account in each active frontend; the server
 maps connections by username, so multiple sessions for one username are not
 supported.
 
-`make start` stays in the foreground. Press `Ctrl-C` in that terminal to remove
-the server container. The named volumes `ezychat-data` and
+`make start` stays in the foreground. Press `Ctrl-C` in that terminal to stop
+and remove the Compose containers. The named volumes `ezychat-data` and
 `ezychat-maven-cache` are preserved, so database, profile pictures, and Maven
-data survive restarts. Closing an
-additional `make client` process leaves the server stack running.
+data survive restarts. Closing an additional `make client` process leaves the
+server running.
 
 By default, profile pictures are stored as files under `/data/files` in the
 `ezychat-data` volume, so `make start` has no external image pull dependency.
