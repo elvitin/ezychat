@@ -23,7 +23,9 @@ public class AwsS3Storage implements FileStorage {
 
   public AwsS3Storage() {
     this.s3Client = S3Client.builder()
-        .endpointOverride(URI.create("http://127.0.0.1:4566"))
+        .endpointOverride(URI.create(Optional.ofNullable(System.getProperty("EZY_CHAT_S3_ENDPOINT"))
+            .orElseGet(() -> Optional.ofNullable(System.getenv("EZY_CHAT_S3_ENDPOINT"))
+                .orElse("http://127.0.0.1:4566"))))
         .credentialsProvider(AnonymousCredentialsProvider.create())
         .region(Region.US_EAST_1)
         .build();

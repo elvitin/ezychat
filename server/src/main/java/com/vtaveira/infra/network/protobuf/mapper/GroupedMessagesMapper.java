@@ -7,13 +7,13 @@ import com.vtaveira.domain.repository.FileStorage;
 import com.vtaveira.domain.usecases.dto.GroupedMessages;
 import com.vtaveira.domain.usecases.dto.UserKey;
 import com.vtaveira.infra.network.protobuf.ProtobufMapper;
-import com.vtaveira.infra.persistence.repository.AwsS3Storage;
+import com.vtaveira.infra.persistence.repository.FileStorageFactory;
 
 import java.util.List;
 
 
 public class GroupedMessagesMapper implements ProtobufMapper<GroupedMessages> {
-  private final FileStorage storage = new AwsS3Storage();
+  private final FileStorage storage = FileStorageFactory.create();
 
   @Override
   public WrapperMessage toProto(GroupedMessages data) {

@@ -48,7 +48,7 @@ public abstract class ConnectionHandler implements Runnable {
       }
     }).onFailure(e -> {
       this.closeResources();
-      this.events.onReadDataError.accept((IOException) e);
+      this.events.onReadDataError.accept(this.asIOException(e));
       log.error("error reading data from client ip [{}]: {}", this.ipPort, e.getLocalizedMessage());
     });
   }
@@ -57,7 +57,7 @@ public abstract class ConnectionHandler implements Runnable {
     Try.run(() -> {
       this.inFromClient = new DataInputStream(socket.getInputStream());
       this.outToClient = new DataOutputStream(socket.getOutputStream());
-    }).onSuccess(_ -> this.thread.start()).onFailure(e -> events.onSetupStreamsError.accept((IOException) e));
+    }).onSuccess(_ -> this.thread.start()).onFailure(e -> events.onSetupStreamsError.accept(this.asIOException(e)));
   }
 
 
@@ -68,9 +68,15 @@ public abstract class ConnectionHandler implements Runnable {
       log.debug("data sent to client ip [{}] size [{}]", this.ipPort, data.length);
     }).onFailure(e -> {
       this.closeResources();
-      this.events.onWriteDataError.accept((IOException) e);
+      this.events.onWriteDataError.accept(this.asIOException(e));
       log.error("error sending data to client ip [{}]: {}", this.ipPort, e.getLocalizedMessage());
     });
+  }
+
+  private IOException asIOException(Throwable error) {
+    return error instanceof IOException ioException
+        ? ioException
+        : new IOException("connection processing failed", error);
   }
 
   private void closeResources() {

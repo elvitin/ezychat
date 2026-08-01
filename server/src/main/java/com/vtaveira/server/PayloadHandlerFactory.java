@@ -8,7 +8,7 @@ import com.vtaveira.domain.usecases.RegisterUser;
 import com.vtaveira.domain.usecases.interfaces.DomainUseCase;
 import com.vtaveira.domain.usecases.SentPrivateMessage;
 import com.vtaveira.infra.network.protobuf.ProtobufMessenger;
-import com.vtaveira.infra.persistence.repository.AwsS3Storage;
+import com.vtaveira.infra.persistence.repository.FileStorageFactory;
 import com.vtaveira.main.factories.MessageRepositoryFactory;
 import com.vtaveira.main.factories.UserRepositoryFactory;
 import lombok.NoArgsConstructor;
@@ -34,7 +34,7 @@ public class PayloadHandlerFactory {
 
   private Supplier<DomainUseCase> RegisterFactory = () -> {
     var userRepository = UserRepositoryFactory.getInstance();
-    return new RegisterUser(userRepository, MessengerFactory.get(), new AwsS3Storage());
+    return new RegisterUser(userRepository, MessengerFactory.get(), FileStorageFactory.create());
   };
 
   private Supplier<DomainUseCase> SendPrivateMessageFactory = () -> {
