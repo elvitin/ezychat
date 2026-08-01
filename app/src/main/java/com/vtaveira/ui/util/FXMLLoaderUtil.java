@@ -18,8 +18,12 @@ public class FXMLLoaderUtil {
   private double previousWidth;
   private double previousHeight;
 
+  public FXMLLoader createLoader(String fxmlPath) {
+    return new FXMLLoader(EzyChatApp.class.getResource("fxml/" + fxmlPath));
+  }
+
   public Scene loadScene(String fxmlName) throws IOException {
-    var loader = new FXMLLoader(EzyChatApp.class.getResource("fxml/" + fxmlName));
+    var loader = createLoader(fxmlName);
     Parent root = loader.load();
     var scene = new Scene(root, Optional.of(previousWidth).orElse(AppConfig.initialWidth()), Optional.of(previousHeight).orElse(AppConfig.initialHeight()));
     Object controller = loader.getController();
