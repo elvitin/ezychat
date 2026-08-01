@@ -1,7 +1,8 @@
 .ONESHELL:
 .SHELLFLAGS := -eu -c
+.DEFAULT_GOAL := help
 
-.PHONY: start client
+.PHONY: help start client
 
 COMPOSE ?= docker compose
 JAVA ?= java
@@ -12,6 +13,14 @@ DOCKER_BUILDKIT ?= 0
 COMPOSE_DOCKER_CLI_BUILD ?= 0
 
 export HOST_UID HOST_GID DOCKER_BUILDKIT COMPOSE_DOCKER_CLI_BUILD
+
+help:
+	@printf '%s\n' \
+		'EzyChat commands:' \
+		'  make start   Build and start the Dockerized server.' \
+		'  make client  Build and start one local JavaFX client.' \
+		'' \
+		'Run make client once for each additional frontend instance.'
 
 start:
 	docker rm --force $(SERVER_CONTAINER) >/dev/null 2>&1 || true
