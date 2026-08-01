@@ -25,15 +25,14 @@ The project is organized into two main modules:
 
 ## Starting the Application
 
-Start the Dockerized server and the local JavaFX client with:
+Start the Dockerized server stack with:
 
 ```bash
 make start
 ```
 
 The server listens on port `3333` inside Docker and is published on
-`localhost:3333`. The JavaFX client runs locally so it can use the host's
-graphical display.
+`localhost:3333`. It does not start a JavaFX client.
 
 Client compilation and dependency resolution run in the Java 24 Maven Docker
 image using the named `ezychat-maven-cache` volume. The client does not use the
@@ -44,25 +43,31 @@ The client uses `EZY_CHAT_SERVER_HOST` and `EZY_CHAT_SERVER_PORT` for the server
 endpoint. The defaults are `localhost` and `3333`:
 
 ```bash
-EZY_CHAT_SERVER_HOST=localhost EZY_CHAT_SERVER_PORT=3333 make start
+EZY_CHAT_SERVER_HOST=localhost EZY_CHAT_SERVER_PORT=3333 make client
 ```
 
-To run another frontend, leave `make start` running and use a second terminal:
+To run a frontend, leave `make start` running and use another terminal:
 
 ```bash
 make client
 ```
 
-Each `make client` command starts one local JavaFX process. It does not build,
+Each `make client` command starts one local JavaFX process. It does not start,
 replace, or stop the Docker server, so any number of frontends can share the
-same server. Use a different account in each active frontend; the server maps
-connections by username, so multiple sessions for one username are not
+server. Use a different account in each active frontend; the server
+maps connections by username, so multiple sessions for one username are not
 supported.
 
-Press `Ctrl-C` in the original `make start` terminal to close its client and
-remove the session's server container. Closing an additional `make client`
-process leaves the Docker server running. Server data is stored in Docker's
-named `ezychat-data` volume and survives container restarts.
+`make start` stays in the foreground. Press `Ctrl-C` in that terminal to remove
+the server container. The named volumes `ezychat-data` and
+`ezychat-maven-cache` are preserved, so database, profile pictures, and Maven
+data survive restarts. Closing an
+additional `make client` process leaves the server stack running.
+
+By default, profile pictures are stored as files under `/data/files` in the
+`ezychat-data` volume, so `make start` has no external image pull dependency.
+Set `EZY_CHAT_S3_ENDPOINT` when an S3-compatible service is available; this
+switches profile-picture storage to that service.
 
 ## Building the Project
 
@@ -94,8 +99,7 @@ Contains the backend logic including:
 ### App Module
 
 Client-side JavaFX application. Run it with `make client` when the server is
-already running, or use `make start` to run the server and the first client
-together.
+already running. Use `make start` separately to run the server.
 
 ## Development
 
